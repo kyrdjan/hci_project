@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+
+/* Inter */
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+/* Cabin Sketch */
+@font-face {
+  font-family: "Cabin Sketch";
+  src: url("./fonts/CabinSketch-Regular.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Single Day */
+@font-face {
+  font-family: "Single Day";
+  src: url("./fonts/Single_Day/SingleDay-Regular.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* Default body font */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom IDs */
+#top, h1, #cardtext, #price, #addtocartfont {
+  font-weight: 300;
+  font-family: "Single Day", cursive;
+}
+
+
+#mid1, #mid2{
+  font-family: "Cabin Sketch", sans-serif;
+  font-size: 100px;
+  letter-spacing: 7px;
+}
+
+#special{
+  font-family: "Cabin Sketch", sans-serif;
+  letter-spacing: -1px;
+}
+
+#bot {
+  font-weight: 300;
+  font-family: "Inter", sans-serif;
+  word-spacing: 1px;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%; /* hidden off-screen */
+  height: 100vh;
+  width: 400px;
+  max-width: 90vw;
+  background: #fff;
+  border-left: 1px solid #ddd;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+  padding: 16px;
+  z-index: 1000;
+  transition: right 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer.open {
+  right: 0; /* slide in */
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cart-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-body {
+  flex: 1; /* take up space for scrolling */
+  overflow-y: auto;
+}
+
+.cart-checkout-btn {
+  background: #490101;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease-in-out;
+}
+
+.cart-checkout-btn:hover {
+  background: #720202;
+}
+
+
+
+
+@keyframes chalkShake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-1px, 1px) rotate(-0.4deg); }
+  50%  { transform: translate(1px, -1px) rotate(0.4deg); }
+  75%  { transform: translate(-0.4px, 0.4px) rotate(-0.20deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.chalk-shake1 {
+  animation: chalkShake 2.5s infinite ease-in-out;
+}
+
+.chalk-shake2 {
+  animation: chalkShake 2.5s infinite ease-in-out;
+   animation-delay: 0.5s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
